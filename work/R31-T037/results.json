@@ -1,0 +1,76 @@
+{
+  "git_version": "git version 2.50.1 (Apple Git-155)",
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "author": "Course Student <student@example.invalid>",
+  "fixture": {
+    "commit_A": "notes.txt contains alpha",
+    "commit_B": "notes.txt contains alpha and beta",
+    "commit_C": "todo.txt contains one",
+    "topic": "points to commit B"
+  },
+  "input": {
+    "bad_command": "git commit -m 'Update notes'",
+    "correction": [
+      "git add notes.txt",
+      "git commit -m 'Update notes'"
+    ]
+  },
+  "expected": {
+    "bad_command": "nonzero exit; HEAD unchanged; file unstaged",
+    "correction": "successful commit; HEAD moves; working tree clean"
+  },
+  "actual": {
+    "bad_return_code": 1,
+    "bad_stdout": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   notes.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "bad_stderr": "",
+    "corrected_return_code": 0,
+    "new_head": "53eb58731f6378c253bd6f9cf4c63772cd934737"
+  },
+  "checks": [
+    {
+      "check": "Commit without staging fails",
+      "passed": true,
+      "actual": "{'returncode': 1, 'stdout': 'On branch main\\nChanges not staged for commit:\\n  (use \"git add <file>...\" to update what will be committed)\\n  (use \"git restore <file>...\" to discard changes in working directory)\\n\\tmodified:   notes.txt\\n\\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\\n', 'stderr': ''}"
+    },
+    {
+      "check": "Failed commit does not move HEAD",
+      "passed": true,
+      "actual": "e798c490c630f18050d6fdbf4d4be557adff8c70"
+    },
+    {
+      "check": "Change remains modified in working tree",
+      "passed": true,
+      "actual": "M notes.txt"
+    },
+    {
+      "check": "Nothing is staged after the failed commit",
+      "passed": true,
+      "actual": ""
+    },
+    {
+      "check": "Commit succeeds after git add",
+      "passed": true,
+      "actual": "{'returncode': 0, 'stdout': '[main 53eb587] Update notes\\n 1 file changed, 1 insertion(+)\\n', 'stderr': ''}"
+    },
+    {
+      "check": "Successful commit moves HEAD",
+      "passed": true,
+      "actual": "53eb58731f6378c253bd6f9cf4c63772cd934737"
+    },
+    {
+      "check": "Working tree is clean after correction",
+      "passed": true,
+      "actual": ""
+    },
+    {
+      "check": "New commit contains the corrected file content",
+      "passed": true,
+      "actual": "alpha\nbeta\ngamma"
+    },
+    {
+      "check": "Topic branch remains at commit B",
+      "passed": true,
+      "actual": "ee03d8fdfa64abff878ce64f87d731ea77520485"
+    }
+  ]
+}
