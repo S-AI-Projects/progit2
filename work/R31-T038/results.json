@@ -1,0 +1,110 @@
+{
+  "guide": "book/B-embedding-git/sections/libgit2.asc",
+  "git_version": "git version 2.50.1 (Apple Git-155)",
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "input": "Temporary repository with commits A, B, C and topic at B",
+  "expected": "HEAD commit message is C: add todo",
+  "actual": "All integration assertions passed",
+  "checks": [
+    {
+      "check": "HEAD points to commit C and returns its message",
+      "passed": true,
+      "actual": "C: add todo"
+    },
+    {
+      "check": "main HEAD differs from topic branch",
+      "passed": true,
+      "actual": "3919bb3167aaa81db1ea0417f442231cf250a23e"
+    },
+    {
+      "check": "topic points to commit B with both notes lines",
+      "passed": true,
+      "actual": "alpha\nbeta"
+    },
+    {
+      "check": "HEAD contains todo.txt from commit C",
+      "passed": true,
+      "actual": "one"
+    },
+    {
+      "check": "HEAD retains notes.txt content",
+      "passed": true,
+      "actual": "alpha\nbeta"
+    },
+    {
+      "check": "Fixture working tree is clean",
+      "passed": true,
+      "actual": ""
+    },
+    {
+      "check": "Fixture is on main branch",
+      "passed": true,
+      "actual": "main"
+    },
+    {
+      "check": "Fixture has three commits",
+      "passed": true,
+      "actual": "3"
+    },
+    {
+      "check": "Git log subject matches the retrieved message",
+      "passed": true,
+      "actual": "C: add todo"
+    },
+    {
+      "check": "HEAD resolves to a commit object",
+      "passed": true,
+      "actual": "3919bb3167aaa81db1ea0417f442231cf250a23e"
+    },
+    {
+      "check": "Commit C has topic commit B as its parent",
+      "passed": true,
+      "actual": "1897ac3596a4e6dab6126df1cab15b06bafaea39"
+    },
+    {
+      "check": "Notes file contains two lines",
+      "passed": true,
+      "actual": "alpha\nbeta"
+    },
+    {
+      "check": "Todo file contains expected content",
+      "passed": true,
+      "actual": "one"
+    },
+    {
+      "check": "HEAD object ID is captured dynamically",
+      "passed": true,
+      "actual": "3919bb3167aaa81db1ea0417f442231cf250a23e"
+    },
+    {
+      "check": "Topic object ID is captured dynamically",
+      "passed": true,
+      "actual": "1897ac3596a4e6dab6126df1cab15b06bafaea39"
+    },
+    {
+      "check": "Guide contains the decisive command",
+      "passed": true,
+      "actual": "git log -1 --format=%B"
+    },
+    {
+      "check": "Self-test detects an omitted decisive command",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Child process failures are detected",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Temporary repository exists during testing",
+      "passed": true,
+      "actual": "/var/folders/q7/8g4wzgyx1nbfzhgvqwqmqq0r0000gn/T/R31-T038-og15gtx2/fixture"
+    },
+    {
+      "check": "Temporary repository is cleaned up",
+      "passed": true,
+      "actual": "/var/folders/q7/8g4wzgyx1nbfzhgvqwqmqq0r0000gn/T/R31-T038-og15gtx2/fixture"
+    }
+  ]
+}
