@@ -1,0 +1,152 @@
+{
+  "guide": "book/01-introduction/sections/about-version-control.asc",
+  "git_version": "git version 2.50.1 (Apple Git-155)",
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "inputs": {
+    "commit_A": "notes.txt = alpha",
+    "commit_B": "append beta",
+    "commit_C": "todo.txt = one",
+    "topic": "created at commit B",
+    "author": "Course Student <student@example.invalid>"
+  },
+  "expected": {
+    "branch": "main",
+    "main": "commit C",
+    "topic": "commit B",
+    "working_tree": "clean"
+  },
+  "actual": {
+    "commit_A": "f7918d9b1d6d0577c5d6b5dd48e77abdf4c31ec1",
+    "commit_B": "666ea6c8eb096cf25064db78dc8ce2602e21e856",
+    "commit_C": "91de26ad1b136501dc7afa8865545659d9fe4166",
+    "topic": "666ea6c8eb096cf25064db78dc8ce2602e21e856",
+    "status": ""
+  },
+  "checks": [
+    {
+      "check": "Repository is initialized",
+      "passed": true,
+      "actual": "/private/var/folders/q7/8g4wzgyx1nbfzhgvqwqmqq0r0000gn/T/R31-T039-08vs4r00/version-control-demo"
+    },
+    {
+      "check": "Current branch is main",
+      "passed": true,
+      "actual": "main"
+    },
+    {
+      "check": "Local author name is configured",
+      "passed": true,
+      "actual": "Course Student"
+    },
+    {
+      "check": "Local author email is configured",
+      "passed": true,
+      "actual": "student@example.invalid"
+    },
+    {
+      "check": "New file is staged before the first commit",
+      "passed": true,
+      "actual": "A  notes.txt"
+    },
+    {
+      "check": "Commit A contains alpha",
+      "passed": true,
+      "actual": "alpha"
+    },
+    {
+      "check": "Commit B contains alpha and beta",
+      "passed": true,
+      "actual": "alpha\nbeta"
+    },
+    {
+      "check": "Topic branch points to commit B",
+      "passed": true,
+      "actual": "666ea6c8eb096cf25064db78dc8ce2602e21e856"
+    },
+    {
+      "check": "Current branch remains main",
+      "passed": true,
+      "actual": "main"
+    },
+    {
+      "check": "HEAD points to commit C",
+      "passed": true,
+      "actual": "91de26ad1b136501dc7afa8865545659d9fe4166"
+    },
+    {
+      "check": "Three distinct commits were created",
+      "passed": true,
+      "actual": "['f7918d9b1d6d0577c5d6b5dd48e77abdf4c31ec1', '666ea6c8eb096cf25064db78dc8ce2602e21e856', '91de26ad1b136501dc7afa8865545659d9fe4166']"
+    },
+    {
+      "check": "Repository contains three commits",
+      "passed": true,
+      "actual": "3"
+    },
+    {
+      "check": "Commit C has commit B as its parent",
+      "passed": true,
+      "actual": "666ea6c8eb096cf25064db78dc8ce2602e21e856"
+    },
+    {
+      "check": "Topic still points to commit B after C",
+      "passed": true,
+      "actual": "666ea6c8eb096cf25064db78dc8ce2602e21e856"
+    },
+    {
+      "check": "Commit C contains todo.txt",
+      "passed": true,
+      "actual": "one"
+    },
+    {
+      "check": "Working tree is clean after commits",
+      "passed": true,
+      "actual": ""
+    },
+    {
+      "check": "Author configuration remains local to the fixture",
+      "passed": true,
+      "actual": "Course Student"
+    },
+    {
+      "check": "Guide documents: git rev-parse --show-toplevel",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Guide documents: git branch --show-current",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Guide documents: git status --short",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Guide documents: git add notes.txt",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Guide documents: git config --local user.name",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Guide documents: git config --local user.email",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Guide documents: git init -b main",
+      "passed": true,
+      "actual": "True"
+    },
+    {
+      "check": "Guide documents: git commit -m",
+      "passed": true,
+      "actual": "True"
+    }
+  ]
+}
